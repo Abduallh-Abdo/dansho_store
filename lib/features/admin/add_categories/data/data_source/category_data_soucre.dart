@@ -22,7 +22,7 @@ class CategoryDataSoucre {
     required CreateCategoryRequestBody body,
   }) async {
     final response = await _apiService.createCategory(
-      CategoryQueries().createMapQuery(body: body),
+      CategoryQueries().createCategoryMapQuery(body: body),
     );
     return response;
   }
@@ -30,7 +30,7 @@ class CategoryDataSoucre {
   //? Delete Categories
   Future<void> deleteCategory({required String categoryId}) async {
     final response = await _apiService.deleteCategory(
-      CategoryQueries().deleteMapQuery(categoryId: categoryId),
+      CategoryQueries().deleteCategoryMapQuery(categoryId: categoryId),
     );
     return response;
   }
@@ -38,7 +38,7 @@ class CategoryDataSoucre {
   //? Update Categories
   Future<void> updateCategory({required UpdateCategoryRequestBody body}) async {
     final response = await _apiService.updateCategory(
-      CategoryQueries().updateMapQuery(body: body),
+      CategoryQueries().updateCategoryMapQuery(body: body),
     );
     return response;
   }

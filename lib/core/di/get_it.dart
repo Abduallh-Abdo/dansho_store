@@ -12,6 +12,7 @@ import 'package:dansho_store/features/admin/add_categories/presentation/bloc/get
 import 'package:dansho_store/features/admin/add_categories/presentation/bloc/update_category/update_category_bloc.dart';
 import 'package:dansho_store/features/admin/add_products/data/data_source/product_data_soucre.dart';
 import 'package:dansho_store/features/admin/add_products/data/repo/product_admin_repo.dart';
+import 'package:dansho_store/features/admin/add_products/presentation/bloc/create_product/create_product_bloc.dart';
 import 'package:dansho_store/features/admin/add_products/presentation/bloc/get_all_admin_products/get_all_admin_products_bloc.dart';
 import 'package:dansho_store/features/admin/dashboard/data/data_source/dashboard_data_source.dart';
 import 'package:dansho_store/features/admin/dashboard/data/repos/dashboard_repo.dart';
@@ -64,6 +65,9 @@ void _initProductAdmin() {
   );
   sl.registerFactory<GetAllAdminProductsBloc>(
     () => GetAllAdminProductsBloc(productAdminRepo: sl()),
+  );
+    sl.registerFactory<CreateProductBloc>(
+    () => CreateProductBloc(productAdminRepo: sl()),
   );
 }
 
