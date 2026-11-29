@@ -1,5 +1,4 @@
-import 'package:dansho_store/features/admin/add_categories/data/models/create_category_request_body.dart';
-import 'package:dansho_store/features/admin/add_categories/data/models/update_category_request_body.dart';
+import 'package:dansho_store/features/admin/add_products/data/models/create_product_request_body.dart';
 
 class ProductsQueries {
   const ProductsQueries._();
@@ -29,48 +28,64 @@ class ProductsQueries {
     };
   }
 
-  Map<String, dynamic> createMapQuery({
-    required CreateCategoryRequestBody body,
+  Map<String, dynamic> createProductMapQuery({
+    required CreateProductRequestBody body,
   }) {
     return {
       'query': r'''
-       mutation Create($name: String!, $image: String!) {
-         addCategory(
-         data: {name: $name, image: $image}
+       mutation CreateProduct(
+       $title: String!, 
+       $price: Float!,
+       $description: String! ,
+       $categoryId:Float! ,
+       $imageList: [String!]!,
+       ) {
+         addProduct(
+         data: {
+         title: $title, 
+         price: $price, 
+         description: $description,
+         categoryId: $categoryId,
+         images: $imageList
+         }
          ) {
-           name
-           id
-           image
+           title
           }
         }
       ''',
-      'variables': {'name': body.name, 'image': body.image},
+      'variables': {
+        'title': body.title,
+        'price': body.price,
+        'description': body.description,
+        'categoryId': body.categoryId,
+        'images': body.imageList,
+      },
     };
   }
 
-  Map<String, dynamic> deleteMapQuery({required String categoryId}) {
-    return {
-      'query': r'''
-       mutation Delete($categoryId: ID!) {
-         deleteCategory(id: $categoryId)
-        }
-      ''',
-      'variables': {'categoryId': categoryId},
-    };
-  }
+  // Map<String, dynamic> deleteProductMapQuery({required String categoryId}) {
+  //   return {
+  //     'query': r'''
+  //      mutation Delete($categoryId: ID!) {
+  //        deleteCategory(id: $categoryId)
+  //       }
+  //     ''',
+  //     'variables': {'categoryId': categoryId},
+  //   };
+  // }
 
-  Map<String, dynamic> updateMapQuery({
-    required UpdateCategoryRequestBody body,
-  }) {
-    return {
-      'query': r'''
-       mutation Update($id: ID!, $name: String!, $image: String!) {
-         updateCategory(id: $id, changes: {name: $name, image: $image}) {
-           id
-          }
-        }
-      ''',
-      'variables': {'id': body.id, 'name': body.name, 'image': body.image},
-    };
-  }
+  // Map<String, dynamic> updateProductMapQuery({
+  //   required UpdateCategoryRequestBody body,
+  // }) {
+  //   return {
+  //     'query': r'''
+  //      mutation Update($id: ID!, $name: String!, $image: String!) {
+  //        updateCategory(id: $id, changes: {name: $name, image: $image}) {
+  //          id
+  //         }
+  //       }
+  //     ''',
+  //     'variables': {'id': body.id, 'name': body.name, 'image': body.image},
+  //   };
+  // }
 }

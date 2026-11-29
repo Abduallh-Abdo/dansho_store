@@ -25,15 +25,17 @@ class GetAllAdminProductsBloc
     if (event.isNotLoading) {
       emit(const GetAllAdminProductsState.loading());
     }
-    final result = await productAdminRepo.getAllAdminCategories();
-    
+    final result = await productAdminRepo.getAllAdminProducts();
+
     result.when(
       success: (data) {
         if (data.getAllProductsList.isEmpty) {
           emit(const GetAllAdminProductsState.empty());
         } else {
           emit(
-            GetAllAdminProductsState.success(productList: data.getAllProductsList),
+            GetAllAdminProductsState.success(
+              productList: data.getAllProductsList,
+            ),
           );
         }
       },
