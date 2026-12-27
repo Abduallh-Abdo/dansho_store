@@ -13,7 +13,9 @@ class UploadImageCubit extends Cubit<UploadImageState> {
 
   final UploadImageRepo _uploadImageRepo;
   String getImageUrl = '';
+  List<String> imageList = ['', '', ''];
 
+  //? Save Image
   Future<void> uploadImage() async {
     final pikedImage = await ImagePickerUtils().pickImage();
     if (pikedImage == null) return;
@@ -24,6 +26,26 @@ class UploadImageCubit extends Cubit<UploadImageState> {
     result.when(
       success: (data) {
         getImageUrl = data.location!;
+        emit(const UploadImageState.success());
+      },
+      failure: (errorHandler) =>
+          emit(UploadImageState.error(errMessage: errorHandler)),
+    );
+  }
+
+  //? Save ImageList
+  Future<void> uploadImageList({required int indexId}) async {
+    final pikedImage = await ImagePickerUtils().pickImage();
+    if (pikedImage == null) return;
+
+    emit(UploadImageState.loadingList(index: indexId));
+    final result = await _uploadImageRepo.uploadImage(imageFile: pikedImage);
+
+    result.when(
+      success: (data) {
+        imageList
+          ..removeAt(indexId)
+          ..insert(indexId, data.location!);
         emit(const UploadImageState.success());
       },
       failure: (errorHandler) =>

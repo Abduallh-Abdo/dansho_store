@@ -1,6 +1,7 @@
 import 'package:dansho_store/core/app/upload_image/models/upload_image_response.dart';
 import 'package:dansho_store/features/admin/add_categories/data/models/create_category_response.dart';
 import 'package:dansho_store/features/admin/add_categories/data/models/get_all_categories_response.dart';
+import 'package:dansho_store/features/admin/add_products/data/models/create_product_request_body.dart';
 import 'package:dansho_store/features/admin/add_products/data/models/get_all_product_reponse.dart';
 import 'package:dansho_store/features/admin/dashboard/data/models/categories_number_responase.dart';
 import 'package:dansho_store/features/admin/dashboard/data/models/products_number_responase.dart';
@@ -60,6 +61,11 @@ abstract class ApiService {
   @POST(graphql)
   Future<GetAllProductReponse> getAllProducts(
     @Body() Map<String, dynamic> query,
+  );
+   
+  @POST(graphql)
+  Future<void> createProduct(
+    @Body() Map<String, dynamic> mutation,
   );
    
 }

@@ -22,7 +22,7 @@ class CategoryQueries {
     };
   }
 
-  Map<String, dynamic> createMapQuery({
+  Map<String, dynamic> createCategoryMapQuery({
     required CreateCategoryRequestBody body,
   }) {
     return {
@@ -41,7 +41,7 @@ class CategoryQueries {
     };
   }
 
-  Map<String, dynamic> deleteMapQuery({required String categoryId}) {
+  Map<String, dynamic> deleteCategoryMapQuery({required String categoryId}) {
     return {
       'query': r'''
        mutation Delete($categoryId: ID!) {
@@ -52,7 +52,7 @@ class CategoryQueries {
     };
   }
 
-  Map<String, dynamic> updateMapQuery({
+  Map<String, dynamic> updateCategoryMapQuery({
     required UpdateCategoryRequestBody body,
   }) {
     return {

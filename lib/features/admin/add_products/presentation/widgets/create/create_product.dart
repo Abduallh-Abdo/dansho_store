@@ -1,12 +1,16 @@
+import 'package:dansho_store/core/app/upload_image/cubit/upload_image_cubit.dart';
 import 'package:dansho_store/core/common/bottom_sheet/custom_bottom_sheet.dart';
 import 'package:dansho_store/core/common/widgets/custom_button.dart';
 import 'package:dansho_store/core/common/widgets/text_app.dart';
+import 'package:dansho_store/core/di/get_it.dart';
 import 'package:dansho_store/core/extensions/context_ext.dart';
 import 'package:dansho_store/core/styles/colors/colors_dark.dart';
 import 'package:dansho_store/core/styles/fonts/font_family_helper.dart';
 import 'package:dansho_store/core/styles/fonts/font_weight_helper.dart';
+import 'package:dansho_store/features/admin/add_products/presentation/bloc/create_product/create_product_bloc.dart';
 import 'package:dansho_store/features/admin/add_products/presentation/widgets/create/create_product_bottom_sheet.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CreateProduct extends StatelessWidget {
@@ -30,7 +34,13 @@ class CreateProduct extends StatelessWidget {
           onPressed: () async {
             await CustomBottomSheet.showModelBottomSheetContainer(
               context: context,
-              widget: const CreateProductBottomSheet(),
+              widget: MultiBlocProvider(
+                providers: [
+                  BlocProvider(create: (context) => sl<CreateProductBloc>()),
+                  BlocProvider(create: (context) => sl<UploadImageCubit>()),
+                ],
+                child: const CreateProductBottomSheet(),
+              ),
             );
           },
           text: 'Add',
